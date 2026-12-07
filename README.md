@@ -57,4 +57,10 @@ team-a-project/
 ```
 
 ## 4. Installation
-
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m src.main
+python -m pytest
+```
