@@ -52,8 +52,8 @@ this table.
 | Role | Who |
 |---|---|
 | PM | @crisdinatamang123-del |
-| Developer | @rekha2059 |
-| Documentation | @rekha2059 |
+| Developer | @hossenfahad-TU |
+| Documentation | @mainuddin1005 |
 | Reviewer | @rekha2059 |
 
 ## 5. Schedule
