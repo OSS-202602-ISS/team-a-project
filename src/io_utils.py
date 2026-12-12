@@ -16,6 +16,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
+from pandas.errors import EmptyDataError
 import yaml
 from loguru import logger
 from rich.console import Console
@@ -34,7 +35,18 @@ def load_config(path: str | Path) -> dict:
 
 def read_records(path: str | Path) -> list[dict]:
     """Read the input CSV into a list of dictionaries (one per row)."""
-    frame = pd.read_csv(path)
+    path = Path(path)
+
+    if not path.exists():
+        logger.error("Input file not found: {}", path)
+        return []
+
+    try:
+        frame = pd.read_csv(path)
+    except EmptyDataError:
+        logger.warning("Input file is empty: {}", path)
+        return []
+
     records = frame.to_dict(orient="records")
     logger.info("Read {} records from {}", len(records), path)
     return records
