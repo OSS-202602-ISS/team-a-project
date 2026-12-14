@@ -23,14 +23,7 @@ python -m pytest
 | 6 | \<your own case\> | | | | ☐ |
 
 ## Automated tests
-
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
-```
+3 passed in 0.17s
 
 ## Known limitations
-
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
+- Missing input files currently produce a Python FileNotFoundError traceback instead of a user-friendly error message.
